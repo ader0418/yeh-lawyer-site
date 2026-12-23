@@ -93,3 +93,5 @@ footer .fcontact a{color:#c9d3e2}
 .feenote{background:#fff;border:1px solid var(--line);border-left:4px solid var(--navy);border-radius:4px;padding:14px 18px;font-size:14.5px;color:var(--ink);line-height:1.85;margin-bottom:14px}
 .feenote b{display:block;font-family:var(--serif);color:var(--navy);font-size:16px;font-weight:600;letter-spacing:.05em;margin-bottom:2px}
 .feenote a{font-weight:600}
+/* --- 手機快速聯絡列：LINE 預約諮詢 --- */
+.mbar .mb-line:nth-last-child(3){flex:1.45}

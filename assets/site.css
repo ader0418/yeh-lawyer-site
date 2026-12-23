@@ -41,3 +41,55 @@ footer .fcontact a{color:#c9d3e2}
   .mbar .mb-form{background:var(--gray-2);color:var(--navy);border:1px solid var(--line)}
   body{padding-bottom:calc(68px + env(safe-area-inset-bottom))}
 }
+/* --- 讀者分流、情境導覽與首頁入口 --- */
+.route{margin:0 0 30px;padding:16px 20px 15px;background:#fff;border:1px solid var(--line);border-left:4px solid var(--rust);border-radius:8px;font-family:var(--sans)}
+.art .route p{margin:0;font-size:15.5px;line-height:1.7;color:var(--navy)}
+.art .route .route-go{display:inline-block;margin-top:6px;font-size:15.5px;font-weight:600;color:var(--rust-d);border-bottom:1px solid currentColor;text-decoration:none}
+.art .route .route-go:hover{color:var(--rust)}
+.art .route p.route-urgent{margin-top:8px;font-size:14.5px;color:var(--ink)}
+.art .route p.route-urgent a{font-weight:600;color:var(--rust-d)}
+.art .route p.route-read{margin-top:10px;font-size:13.5px;color:var(--muted)}
+.phero .sitnav{margin-top:22px;display:flex;flex-wrap:wrap;gap:9px 10px;align-items:center}
+.phero .sitnav .lab{flex-basis:100%;font-family:var(--sans);font-size:13px;color:#9fb0c8;letter-spacing:.08em}
+.phero .sitnav a{font-family:var(--sans);font-size:14.5px;font-weight:500;color:#fff;background:var(--rust);border-radius:8px;padding:9px 15px;letter-spacing:.03em;transition:background .2s}
+.phero .sitnav a::after{content:"\203A";margin-left:8px;opacity:.85}
+.phero .sitnav a:hover{background:var(--rust-d);text-decoration:none}
+@media(max-width:680px){.phero .inner{display:flex;flex-direction:column}.phero .sitnav{order:1;margin-top:18px}.phero .lead{order:2}.phero .tags{order:3}.phero .pupd{order:4}}
+.nw{white-space:nowrap}
+.wrap>section[id]{scroll-margin-top:40px}
+.qlist li[id]{scroll-margin-top:96px}
+.qlist li:target{border-left-color:var(--rust);box-shadow:0 0 0 2px rgba(179,92,69,.18)}
+.qlist li .do{display:block;margin-top:9px;padding-top:9px;border-top:1px dashed var(--line);font-size:15px;color:#555;line-height:1.85}
+.qlist li .do b{font-family:var(--sans);font-size:13px;font-weight:600;letter-spacing:.06em;color:var(--rust-d);margin-right:8px}
+.qlist li .urgent{display:block;margin-top:6px;font-size:14.5px;font-weight:600;color:var(--rust-d)}
+.qlist li .urgent a{color:var(--rust-d);border-bottom:1px solid currentColor}
+.hero .hero-svc{font-family:var(--serif);color:var(--navy);font-size:clamp(15.5px,1.9vw,18px);font-weight:600;letter-spacing:.06em;margin-top:12px}
+.hero-paths{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;margin:-14px 0 34px}
+.hero-paths .lab{flex-basis:100%;font-family:var(--sans);font-size:13.5px;color:var(--muted);letter-spacing:.05em}
+.hero-paths a{font-family:var(--sans);font-size:14.5px;color:var(--navy);background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 16px;transition:border-color .2s,color .2s}
+.hero-paths a::after{content:"\203A";margin-left:7px;color:var(--rust)}
+.hero-paths a:hover{border-color:var(--rust);color:var(--rust-d);text-decoration:none}
+@media(max-width:900px){.hero-paths{margin:-8px 0 26px}}
+#quick-form{scroll-margin-top:92px}
+.qf-hint{display:block;margin-top:6px;font-family:var(--sans);font-size:12.5px;line-height:1.7;color:#6b6b6b}
+/* --- 諮詢費用與預約 --- */
+.feebox{background:#fff;border:1px solid var(--line);border-left:3px solid var(--rust);border-radius:10px;padding:22px 24px}
+.feebox dl{display:grid;grid-template-columns:1fr 1fr;gap:16px 28px;margin:0}
+.feebox dt{font-family:var(--sans);font-size:13px;font-weight:600;letter-spacing:.08em;color:var(--rust-d);margin-bottom:4px}
+.feebox dd{margin:0;font-family:var(--serif);font-size:19px;font-weight:600;color:var(--navy);letter-spacing:.03em;line-height:1.5}
+.feebox dd small{display:block;margin-top:3px;font-family:var(--sans);font-size:14px;font-weight:400;color:#555;letter-spacing:0;line-height:1.7}
+.feebox .fee-acts{display:flex;flex-wrap:wrap;gap:10px 12px;margin-top:20px;padding-top:18px;border-top:1px dashed var(--line)}
+.feebox .fee-acts a{display:inline-flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:15.5px;font-weight:600;letter-spacing:.05em;border-radius:10px;padding:11px 22px;transition:background .2s,color .2s}
+.feebox .fee-acts a:hover{text-decoration:none}
+.feebox .fee-acts .fee-line{background:var(--rust);color:#fff;border:1.5px solid var(--rust)}
+.feebox .fee-acts .fee-line:hover{background:var(--rust-d);border-color:var(--rust-d)}
+.feebox .fee-acts .fee-tel{background:#fff;color:var(--navy);border:1.5px solid var(--navy)}
+.feebox .fee-acts .fee-tel:hover{background:var(--navy);color:#fff}
+@media(max-width:560px){.feebox{padding:18px}.feebox dl{grid-template-columns:1fr}.feebox .fee-acts a{flex:1 1 100%}}
+.cta .cta-fee{margin:18px auto 0;font-family:var(--sans);font-size:14px;line-height:1.8;color:#c9d3e2;letter-spacing:.02em}
+.cta .cta-fee+.cta-form{margin-top:12px}
+.cinfo .v .sub{display:block;margin-top:2px;font-size:13px;color:#9fb0c8;letter-spacing:.03em}
+.qf-fee{font-family:var(--sans);font-size:13px;line-height:1.75;color:var(--navy);background:var(--gray-2);border-left:3px solid var(--rust);border-radius:4px;padding:10px 14px;margin:-8px 0 20px}
+.feenote{background:#fff;border:1px solid var(--line);border-left:4px solid var(--navy);border-radius:4px;padding:14px 18px;font-size:14.5px;color:var(--ink);line-height:1.85;margin-bottom:14px}
+.feenote b{display:block;font-family:var(--serif);color:var(--navy);font-size:16px;font-weight:600;letter-spacing:.05em;margin-bottom:2px}
+.feenote a{font-weight:600}

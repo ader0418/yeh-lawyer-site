@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>線上法律諮詢表單｜葉耀群律師</title>
-<meta name="description" content="填寫線上法律諮詢表單，葉耀群律師（合曜國際法律事務所）將盡快與您聯繫。主要執業領域為金融犯罪與貪瀆案件，並辦理證券交易法、洗錢防制、公司治理等案件。" />
+<meta name="description" content="葉耀群律師（合曜國際法律事務所）法律諮詢為收費諮詢，每小時新臺幣 8,000 元，請以 LINE 或電話 02-2700-3220 預約諮詢時間；也可填寫線上表單留下聯絡方式與問題簡述，事務所將盡快與您聯繫。" />
 <meta name="robots" content="index, follow" />
 <meta name="theme-color" content="#051B39" />
 <link rel="canonical" href="https://yyclaw.tw/consult.html" />
@@ -32,7 +32,7 @@
   "author": {
     "@id": "https://yyclaw.tw/#person"
   },
-  "dateModified": "2026-11-02"
+  "dateModified": "2026-12-24"
 }
 </script>
 <link rel="icon" href="/favicon.ico" sizes="any" />
@@ -153,7 +153,8 @@
 <div class="wrap">
   <div class="card">
     <div id="formArea">
-      <div class="note">＊本表單僅供初步諮詢聯繫之用，<strong>填寫本表單並不成立委任關係</strong>，亦不構成正式法律意見。所填資料僅用於與您聯繫及案件初步評估。緊急事件（如明日開庭、今日約談）請直接撥打 <a href="tel:+886227003220" style="font-weight:600">02-2700-3220</a> 或 LINE。</div>
+      <div class="feenote" data-loc="consult_fee"><b>諮詢費用與預約方式</b>法律諮詢為收費諮詢，每小時新臺幣 8,000&nbsp;元。預約諮詢時間請以 <a href="https://line.me/R/ti/p/%40665nqsat" target="_blank" rel="noopener">LINE</a> 或電話 <a href="tel:+886227003220">02-2700-3220</a> 聯繫；也可以先填寫下方表單，由事務所與您聯繫。</div>
+      <div class="note">＊本表單僅供初步聯繫之用，<strong>填寫本表單並不成立委任關係</strong>，亦不構成正式法律意見。所填資料僅用於與您聯繫及案件初步評估。緊急事件（如明日開庭、今日約談）請直接撥打 <a href="tel:+886227003220" style="font-weight:600">02-2700-3220</a> 或 LINE。</div>
 
       <form id="consultForm">
         <input type="hidden" name="access_key" value="77126211-4184-42d5-9f85-f5551424facd" />
@@ -175,7 +176,12 @@
         <div class="field">
           <label for="fMsg">問題簡述<span class="req">*</span></label>
           <textarea id="fMsg" name="Message" required placeholder="簡單說明發生了什麼事、目前進度（是否已收到傳票／搜索／起訴），以及您最想問的問題。"></textarea>
-          <div class="hint">請勿填寫身分證字號、帳號密碼等高度敏感個資。</div>
+          <div class="hint">簡述情況與目前進度即可。請勿填寫身分證字號、帳號密碼或他人的個人資料，詳細案情於聯繫時再說明。</div>
+        </div>
+
+        <div class="field">
+          <label for="fTime">方便聯絡的時段</label>
+          <input type="text" id="fTime" name="Preferred Time" placeholder="如：平日下午、晚上七點後；若無特別偏好可留空" />
         </div>
 
         <details class="more">
@@ -249,7 +255,7 @@
     <div class="result" id="resultBox">
       <div class="ic"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></div>
       <h2>已收到您的諮詢</h2>
-      <p>感謝您的來訊，我們已收到您的資料，葉耀群律師或事務所將盡快與您聯繫。<br/>若為急迫事件，建議同時以電話 02-2700-3220 或 LINE @665nqsat 與我們聯繫。</p>
+      <p>感謝您的來訊，我們已收到您的資料，葉耀群律師或事務所將盡快與您聯繫。<br/>法律諮詢為收費諮詢（每小時新臺幣 8,000&nbsp;元）。如需預約諮詢時間或為急迫事件，請直接以電話 02-2700-3220 或 LINE @665nqsat 與我們聯繫。</p>
     </div>
   </div>
 </div>
@@ -297,7 +303,7 @@
         window.scrollTo({top:0,behavior:'smooth'});
       }else{ throw new Error(json.message||'送出失敗'); }
     }catch(err){
-      errBox.textContent='送出失敗，請稍後再試，或改用電話／LINE 與我們聯繫。（'+err.message+'）';
+      errBox.textContent='送出失敗，您填寫的內容仍保留在表單中。請稍後再試，或直接來電 02-2700-3220、以 LINE 與我們聯繫。（'+err.message+'）';
       errBox.classList.add('show');
       btn.disabled=false; btn.textContent='送出諮詢';
     }

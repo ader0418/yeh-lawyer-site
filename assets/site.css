@@ -95,3 +95,57 @@ footer .fcontact a{color:#c9d3e2}
 .feenote a{font-weight:600}
 /* --- 手機快速聯絡列：LINE 預約諮詢 --- */
 .mbar .mb-line:nth-last-child(3){flex:1.45}
+
+/* === 共用修正：導覽、無障礙、對比（2026-12 程式碼審查） === */
+
+/* 跳至主要內容：鍵盤聚焦時才出現 */
+.skip{position:absolute;left:8px;top:-64px;z-index:1000;background:var(--navy);color:#fff;font-family:var(--sans);font-size:15px;line-height:1.4;padding:10px 16px;border-radius:0 0 8px 8px}
+.skip:focus{top:0;outline:2px solid #fff;outline-offset:-4px}
+#main{scroll-margin-top:74px}
+
+/* 導覽列：800px 以下收合為選單（先前為 680px，平板寬度會溢出） */
+.nav-toggle{display:none;background:none;border:none;color:var(--navy);font-size:26px;cursor:pointer;line-height:1;padding:4px 0 4px 12px}
+@media(max-width:800px){
+  .nav-toggle{display:block;order:3}
+  .nav-line{margin-left:auto;order:2}
+  .nav-links{display:flex;position:fixed;top:74px;left:0;right:0;z-index:99;background:#fff;flex-direction:column;gap:0;max-height:0;overflow:hidden;visibility:hidden;border-bottom:1px solid var(--line);transition:max-height .34s,visibility 0s linear .34s}
+  .nav-links.open{max-height:540px;visibility:visible;transition:max-height .34s,visibility 0s}
+  .nav-links a,.nav-links a:nth-child(n){display:block;padding:16px 26px;border-bottom:1px solid var(--line);font-size:15px}
+  .nav-links a::after{display:none}
+}
+/* 螢幕高度不足時選單改為可捲動，不被畫面底部或手機底部聯絡列遮住 */
+@media(max-width:800px) and (max-height:620px){.nav-links.open{max-height:calc(100vh - 74px);max-height:calc(100dvh - 74px);overflow-y:auto;overscroll-behavior:contain}}
+@media(max-width:680px) and (max-height:700px){.nav-links.open{max-height:calc(100vh - 150px);max-height:calc(100dvh - 150px - env(safe-area-inset-bottom));overflow-y:auto;overscroll-behavior:contain}}
+
+/* 手機底部聯絡列不遮住鍵盤焦點 */
+@media(max-width:680px){html{scroll-padding-bottom:calc(72px + env(safe-area-inset-bottom))}}
+
+/* 系統設定「減少動態效果」時，不使用平滑捲動與選單動畫 */
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.nav-links,.nav-links.open{transition:none}}
+
+/* 首頁主視覺照片：已標示原始尺寸，高度依比例計算 */
+.hero-photo img{height:auto}
+
+/* 頁尾左右留白：首頁原本為 0，手機上文字會貼齊螢幕邊緣（其他頁面本來就是 26px） */
+footer{padding-left:26px;padding-right:26px}
+/* 頁尾的電話號碼與連結文字不從中間斷行 */
+footer a{white-space:nowrap}
+
+/* 首頁快速表單下方的「填寫完整諮詢表單 →」整段不拆行，避免箭頭單獨落到下一行 */
+.qf-full a{white-space:nowrap}
+
+/* 文字對比（WCAG AA 4.5:1）：灰底上的灰字與磚紅小字加深 */
+:root{--muted:#616161}
+:where(.pg) a{color:var(--rust-d)}
+.hero .eyebrow,.art-kicker,.art-sub,.subh,.pg .cv-item .yr,.lawbox .ln,.authorbox .ab-k,.authorbox .ab-role,.authorbox a.ab-more,.hfaq .a a,.pub .src a,a.svc .in-more,.about .sec-kicker,.cases .sec-kicker,.news-sec .sec-kicker,.articles .sec-kicker{color:var(--rust-d)}
+.disc{color:#595959}
+.line-btn .lt small{color:#fff}
+footer a{color:#9fb0c8}
+
+/* 內文連結加底線，不只靠顏色辨識 */
+.art a:not([class]),:where(.pg) p a:not([class]),.feenote a:not([class]),.note a:not([class]),.alt a:not([class]),.hfaq .a a,.qf-sub a,.qf-full a,.pub .src a{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+
+/* 表單：欄位邊框加深（3:1），高對比模式保留焦點外框，送出結果可接收焦點 */
+.qf-card input,.qf-card select,.qf-card textarea,#consultForm input[type=text],#consultForm input[type=email],#consultForm input[type=tel],#consultForm select,#consultForm textarea{border-color:#8e8a84}
+.qf-card input:focus,.qf-card select:focus,.qf-card textarea:focus,#consultForm input[type=text]:focus,#consultForm input[type=email]:focus,#consultForm input[type=tel]:focus,#consultForm select:focus,#consultForm textarea:focus{border-color:var(--rust);outline:2px solid transparent}
+#resultBox:focus,#qfDone:focus{outline:none}

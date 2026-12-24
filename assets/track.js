@@ -6,6 +6,10 @@
   var GA_ID = 'G-93JFHLW25H';   // GA4 評估 ID
   var ADS_ID = '';  // Google Ads 轉換 ID（選填），例如 'AW-XXXXXXXXX'
 
+  // 本機預覽（localhost、127.0.0.1 或直接開啟檔案）不載入 GA、不送出事件，避免測試流量混入報表
+  var LOCAL = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname) || location.protocol === 'file:';
+  if (LOCAL) GA_ID = '';
+
   window.dataLayer = window.dataLayer || [];
   window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
 
@@ -22,6 +26,7 @@
   // 供表單送出成功時呼叫：yyTrack('generate_lead', {form_name: 'consult'})
   window.yyTrack = function (name, params) {
     if (GA_ID) gtag('event', name, params || {});
+    else if (LOCAL && window.console && console.debug) console.debug('[yyTrack]', name, params || {});
   };
 
   // 六個服務頁：從文章、首頁或其他頁面點進去時記為 service_click
@@ -38,7 +43,7 @@
     if (/line\.me\//.test(href)) window.yyTrack('line_click', params);
     else if (/^tel:/.test(href)) window.yyTrack('phone_click', params);
     else if (/consult\.html|#(contact|quick-form)$/.test(href)) window.yyTrack('form_cta_click', params);
-    else if (svc) { params.service = svc[1]; window.yyTrack('service_click', params); }
+    else if (svc) { params.service = svc[1]; var hs = href.indexOf('#s-'); if (hs > -1) params.situation = href.slice(hs + 1); window.yyTrack('service_click', params); }
     else if (/^#s-/.test(href)) { params.situation = href.slice(1); window.yyTrack('situation_click', params); }
   }, true);
 

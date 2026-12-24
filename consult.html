@@ -42,7 +42,7 @@
 <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;500;600;700&family=Noto+Sans+TC:wght@300;400;500;700&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet" />
 <style>
   :root{--navy:#051B39;--rust:#B35C45;--rust-d:#9c4c38;--ink:#393939;--muted:#6b6b6b;--gray-bg:#e8e5e0;--gray-2:#f2f0ec;--line:#d8d3ca;--white:#fff;--ok:#2f7d5b;--serif:"Noto Serif TC","Songti TC",serif;--sans:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;}
   *{box-sizing:border-box;margin:0;padding:0}
@@ -124,10 +124,12 @@
   @media(max-width:680px){.nav-line{padding:8px 14px;font-size:13.5px}}
   @media(max-width:420px){.nav-line span{display:none}.nav-line{padding:9px 11px}}
 </style>
-<link rel="stylesheet" href="/assets/site.css" />
+<link rel="stylesheet" href="/assets/site.css?v=20261224" />
 <script src="/assets/track.js" defer></script>
+<script src="/assets/site.js" defer></script>
 </head>
 <body>
+<a class="skip" href="#main">跳至主要內容</a>
 
 <header class="nav" data-loc="nav">
   <div class="nav-inner">
@@ -135,7 +137,8 @@
       <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#B35C45" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18"/><path d="M6 21h12"/><path d="M4 7h16"/><path d="M7 7l-3 6a3 3 0 0 0 6 0z"/><path d="M17 7l-3 6a3 3 0 0 0 6 0z"/></svg>
       <span class="bt">葉耀群 律師</span>
     </a>
-    <nav class="nav-links">
+    <button class="nav-toggle" id="navToggle" type="button" aria-label="選單" aria-expanded="false" aria-controls="navlinks">☰</button>
+    <nav class="nav-links" id="navlinks" aria-label="主選單">
       <a href="/#services">專業服務</a>
       <a href="/articles/">法律專欄</a>
       <a href="/#contact">聯絡我們</a>
@@ -143,6 +146,8 @@
     <a class="nav-line" href="https://line.me/R/ti/p/%40665nqsat" target="_blank" rel="noopener" aria-label="LINE 預約諮詢"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg><span>LINE 預約諮詢</span></a>
   </div>
 </header>
+
+<main id="main" class="pg">
 
 <section class="hero">
   <div class="kick">ONLINE CONSULTATION</div>
@@ -156,7 +161,7 @@
       <div class="feenote" data-loc="consult_fee"><b>諮詢費用與預約方式</b>法律諮詢為收費諮詢，每小時新臺幣 8,000&nbsp;元。預約諮詢時間請以 <a href="https://line.me/R/ti/p/%40665nqsat" target="_blank" rel="noopener">LINE</a> 或電話 <a href="tel:+886227003220">02-2700-3220</a> 聯繫；也可以先填寫下方表單，由事務所與您聯繫。</div>
       <div class="note">＊本表單僅供初步聯繫之用，<strong>填寫本表單並不成立委任關係</strong>，亦不構成正式法律意見。所填資料僅用於與您聯繫及案件初步評估。緊急事件（如明日開庭、今日約談）請直接撥打 <a href="tel:+886227003220" style="font-weight:600">02-2700-3220</a> 或 LINE。</div>
 
-      <form id="consultForm">
+      <form id="consultForm" method="POST" action="https://api.web3forms.com/submit">
         <input type="hidden" name="access_key" value="77126211-4184-42d5-9f85-f5551424facd" />
         <input type="hidden" name="subject" value="【網站諮詢】新的線上法律諮詢" />
         <input type="hidden" name="from_name" value="yyclaw.tw 線上諮詢表單" />
@@ -175,8 +180,8 @@
 
         <div class="field">
           <label for="fMsg">問題簡述<span class="req">*</span></label>
-          <textarea id="fMsg" name="Message" required placeholder="簡單說明發生了什麼事、目前進度（是否已收到傳票／搜索／起訴），以及您最想問的問題。"></textarea>
-          <div class="hint">簡述情況與目前進度即可。請勿填寫身分證字號、帳號密碼或他人的個人資料，詳細案情於聯繫時再說明。</div>
+          <textarea id="fMsg" name="Message" required placeholder="簡單說明發生了什麼事、目前進度（是否已收到傳票／搜索／起訴），以及您最想問的問題。" aria-describedby="fMsgHint"></textarea>
+          <div class="hint" id="fMsgHint">簡述情況與目前進度即可。請勿填寫身分證字號、帳號密碼或他人的個人資料，詳細案情於聯繫時再說明。</div>
         </div>
 
         <div class="field">
@@ -189,8 +194,8 @@
           <div class="more-in">
             <div class="field">
               <label for="fEmail">電子郵件</label>
-              <input type="email" id="fEmail" name="email" autocomplete="email" placeholder="your@email.com" />
-              <div class="hint">留下 Email，我們也可以用書面方式回覆您。</div>
+              <input type="email" id="fEmail" name="email" autocomplete="email" placeholder="your@email.com" aria-describedby="fEmailHint" />
+              <div class="hint" id="fEmailHint">留下 Email，我們也可以用書面方式回覆您。</div>
             </div>
 
             <div class="row2">
@@ -244,7 +249,7 @@
         <p class="consent">送出即表示您了解：填寫本表單<strong>不成立委任關係</strong>，亦不構成正式法律意見；所填資料僅用於與您聯繫及案件初步評估。</p>
 
         <button type="submit" class="submit" id="submitBtn">送出諮詢</button>
-        <div class="err" id="errBox"></div>
+        <div class="err" id="errBox" role="alert"></div>
       </form>
 
       <div class="alt" data-loc="consult_alt">
@@ -252,13 +257,14 @@
       </div>
     </div>
 
-    <div class="result" id="resultBox">
+    <div class="result" id="resultBox" tabindex="-1">
       <div class="ic"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></div>
       <h2>已收到您的諮詢</h2>
       <p>感謝您的來訊，我們已收到您的資料，葉耀群律師或事務所將盡快與您聯繫。<br/>法律諮詢為收費諮詢（每小時新臺幣 8,000&nbsp;元）。如需預約諮詢時間或為急迫事件，請直接以電話 02-2700-3220 或 LINE @665nqsat 與我們聯繫。</p>
     </div>
   </div>
 </div>
+</main>
 
 <footer data-loc="footer">
   合曜國際法律事務所 HE SHINE ATTORNEYS-AT-LAW　·　葉耀群 律師　Yao-Chun Yeh<br />
@@ -266,49 +272,62 @@
   <a href="/">首頁</a>　·　<a href="https://heshine.tw/linkes7ftpn6/copy-of" target="_blank" rel="noopener">合曜國際法律事務所簡介</a>　·　Copyright © 2026 Yeh Yao-Chun. 保留一切權利。
 </footer>
 
+<!-- yy:js -->
 <script>
-  // 案件型態 → 案件類型 連動
+(function(){
+  /* 案件型態 → 案件類型 連動 */
   var CASE_TYPES={
     '民事':['金錢給付與債權請求','侵權行為損害賠償','不動產物權與租賃爭議','勞動事件','家事訴訟與非訟爭議','其他'],
     '刑事':['財產犯罪（詐欺、竊盜、侵占、背信）','傷害與過失致傷、致死犯罪','妨害名譽及信用罪','毒品危害防制條例案件','證券交易法','銀行法','貪污治罪條例','公司法','營業秘密法','其他']
   };
   var caseKind=document.getElementById('caseKind'), caseType=document.getElementById('caseType');
-  caseKind.addEventListener('change',function(){
+  if(caseKind&&caseType)caseKind.addEventListener('change',function(){
     var list=CASE_TYPES[caseKind.value]||[];
-    caseType.innerHTML='<option value="">請選擇</option>'+list.map(function(o){return '<option>'+o+'</option>';}).join('');
-    caseType.disabled=false;
+    caseType.innerHTML='<option value="">'+(list.length?'請選擇':'請先選擇案件型態')+'</option>'+list.map(function(o){return '<option>'+o+'</option>';}).join('');
+    caseType.disabled=!list.length;
   });
-
-  var form=document.getElementById('consultForm');
-  var btn=document.getElementById('submitBtn');
-  var errBox=document.getElementById('errBox');
-  form.addEventListener('submit', async function(e){
-    e.preventDefault();
-    errBox.classList.remove('show');
-    var key=form.querySelector('[name=access_key]').value;
-    if(key==='YOUR_WEB3FORMS_ACCESS_KEY'){
-      errBox.textContent='表單尚未設定收件金鑰（access_key）。請先完成設定後再送出。';
-      errBox.classList.add('show'); return;
-    }
-    btn.disabled=true; btn.textContent='送出中…';
-    try{
-      var data=new FormData(form);
-      Array.from(data.keys()).forEach(function(k){ if(data.get(k)==='') data.delete(k); });
-      var res=await fetch('https://api.web3forms.com/submit',{method:'POST',body:data});
-      var json=await res.json();
-      if(json.success){
-        if(window.yyTrack) yyTrack('generate_lead',{form_name:'consult'});
-        document.getElementById('formArea').style.display='none';
-        document.getElementById('resultBox').classList.add('show');
-        window.scrollTo({top:0,behavior:'smooth'});
-      }else{ throw new Error(json.message||'送出失敗'); }
-    }catch(err){
-      errBox.textContent='送出失敗，您填寫的內容仍保留在表單中。請稍後再試，或直接來電 02-2700-3220、以 LINE 與我們聯繫。（'+err.message+'）';
-      errBox.classList.add('show');
-      btn.disabled=false; btn.textContent='送出諮詢';
-    }
-  });
+})();
 </script>
+<script>
+(function(){
+  /* 諮詢表單送出（指令碼失效時，表單仍以 POST 直接送到表單服務） */
+  function bind(o){
+    var form=document.getElementById(o.form);
+    if(!form||!window.fetch||!window.FormData)return;
+    var btn=document.getElementById(o.btn),err=document.getElementById(o.err),label=btn.textContent;
+    var TAIL='您填寫的內容仍保留在表單中。請稍後再試，或直接來電 02-2700-3220、以 LINE 與我們聯繫。';
+    function fail(msg){err.textContent=msg;err.classList.add('show');btn.disabled=false;btn.textContent=label}
+    form.addEventListener('submit',function(e){
+      e.preventDefault();
+      err.classList.remove('show');err.textContent='';
+      ['Name','Phone or LINE','Message'].forEach(function(n){var f=form.elements[n];if(f)f.value=f.value.trim()});
+      if(form.reportValidity&&!form.reportValidity())return;
+      btn.disabled=true;btn.textContent='送出中…';
+      var fd=new FormData(form);
+      if(fd.keys&&fd.delete)Array.from(fd.keys()).forEach(function(k){if(fd.get(k)==='')fd.delete(k)});
+      var ctrl=window.AbortController?new AbortController():null,late=false;
+      var timer=setTimeout(function(){late=true;if(ctrl)ctrl.abort()},20000);
+      fetch(form.action,{method:'POST',body:fd,signal:ctrl?ctrl.signal:undefined})
+        .then(function(res){return res.json().then(function(j){return{ok:res.ok,j:j||{}}},function(){return{ok:false,j:{}}})})
+        .then(function(r){
+          clearTimeout(timer);
+          if(!r.ok||!r.j.success){if(window.console&&console.warn)console.warn('[form]',r.j.message||'submit failed');fail('送出失敗，'+TAIL);return}
+          try{if(window.yyTrack)yyTrack('generate_lead',{form_name:o.name})}catch(x){}
+          try{o.done()}catch(x){btn.textContent='已送出'}
+        })
+        .catch(function(){clearTimeout(timer);fail((late?'連線逾時，無法確認是否已送達；':'送出失敗，')+TAIL)});
+    });
+  }
+  bind({form:'consultForm',btn:'submitBtn',err:'errBox',name:'consult',done:function(){
+    document.getElementById('formArea').style.display='none';
+    var d=document.getElementById('resultBox');d.classList.add('show');
+    try{d.focus({preventScroll:true})}catch(x){d.focus()}
+    var calm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({top:0,behavior:calm?'auto':'smooth'});
+  }});
+})();
+</script>
+<!-- /yy:js -->
 <nav class="mbar" aria-label="快速聯絡" data-loc="mobile_bar">
   <a class="mb-line" href="https://line.me/R/ti/p/%40665nqsat" target="_blank" rel="noopener">LINE 預約諮詢</a>
   <a class="mb-tel" href="tel:+886227003220">撥打電話</a>
